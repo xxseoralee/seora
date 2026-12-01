@@ -203,22 +203,20 @@ a:hover { color: #243245; }
 
     <article style="display:{{ showTMCard }};border:1px solid #D0D0D0;border-radius:12px;background:#F5F5F5;overflow:hidden;transition:transform 220ms cubic-bezier(0.2,0,0.2,1),box-shadow 220ms cubic-bezier(0.2,0,0.2,1)" style-hover="transform:translateY(-6px);box-shadow:0 10px 24px rgba(0,0,0,0.10)">
       <div style="padding:{{ cardPad }};height:{{ frameBoxH }};box-sizing:content-box;overflow:hidden">
-        <div tabindex="0" aria-describedby="soon-tip" onPointerEnter="{{ showSoon }}" onPointerLeave="{{ hideSoon }}" onFocus="{{ showSoon }}" onBlur="{{ hideSoon }}" style="position:relative;width:716px;height:526px;transform:scale({{ frameZoom }});transform-origin:top left;border-radius:8px;overflow:hidden;background:#FFFFFF;display:flex;align-items:center;justify-content:center">
-          <img src="assets/tm-travel-matchup-716.png" alt="Ticketmaster Travel matchup page with seat map and travel packages" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;display:block">
-          <div aria-hidden="true" style="position:absolute;inset:0;background:#252525;opacity:0.5;pointer-events:none"></div>
-          <div id="soon-tip" role="tooltip" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);transition:opacity 200ms cubic-bezier(0.2,0,0.2,1);opacity:{{ soonOp }};pointer-events:none">
-            <div style="display:flex;align-items:center;gap:12px;background:#FFFFFF;border-radius:8px;padding:14px 18px;box-shadow:0px 2px 8px rgba(0,0,0,0.25);max-width:330px">
-              <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="8.5" fill="none" stroke="#121212" stroke-width="1.6"></circle><path d="M12 7.5V12l3 2" fill="none" stroke="#121212" stroke-width="1.6" stroke-linecap="round"></path></svg>
-              <p style="margin: 0; font-size: 12px; line-height: 1.2; color: #2E2E2E">Coming soon...</p>
-            </div><span aria-hidden="true" style="display:block;width:16px;height:16px;background:#FFFFFF;transform:rotate(45deg);margin:-8px auto 0;border-radius:2px"></span>
+        <div data-proto-frame="0" onPointerLeave="{{ leaveFrame }}" onClick="{{ activateC0 }}" onPointerMove="{{ moveC0 }}" style="position:relative;width:716px;height:526px;transform:scale({{ frameZoom }});transform-origin:top left;border-radius:8px;overflow:hidden;background:transparent;cursor:{{ c0Cursor }}">
+          <iframe src="prototypes/flow-02-desktop.html?bare=1" title="Ticketmaster Travel event discovery across dates, desktop prototype" loading="lazy" style="position:absolute;left:0;top:0;width:1440px;height:1057px;border:0;transform:scale(0.4972);transform-origin:top left;transition:opacity 200ms cubic-bezier(0.2,0,0.2,1);opacity:{{ c0DeskOp }};pointer-events:{{ c0DeskPtr }}"></iframe>
+          <iframe src="prototypes/flow-02-mobile.html?bare=1" title="Ticketmaster Travel event discovery across dates, mobile prototype" loading="lazy" style="position:absolute;left:234px;top:0;width:391px;height:828px;border:0;transform:scale(0.6353);transform-origin:top left;transition:opacity 200ms cubic-bezier(0.2,0,0.2,1);opacity:{{ c0MobOp }};pointer-events:{{ c0MobPtr }}"></iframe>
+          <div aria-hidden="true" style="position:absolute;left:0;top:0;transform:translate({{ c0PillX }}, {{ c0PillY }});display:flex;align-items:center;gap:5px;height:34px;padding:0 12px;box-sizing:border-box;border-radius:100px;background:rgba(255,255,255,0.22);backdrop-filter:blur(40px) saturate(1.4);-webkit-backdrop-filter:blur(40px) saturate(1.4);box-shadow:inset 0 0 0 1px rgba(208,208,208,0.7), 0 2px 12px rgba(0,0,0,0.14);pointer-events:none;transition:opacity 120ms cubic-bezier(0.2,0,0.2,1);opacity:{{ c0PillOp }};z-index:5">
+            <span style="font-family:var(--font-brand);font-size:18px;line-height:1;font-weight:500;color:#2E2E2E;white-space:nowrap">play</span>
+            <img src="assets/hand-cursor.png" alt="" width="25" height="25" style="width:25px;height:25px;flex:none;display:block">
           </div>
         </div>
       </div>
       <div style="height:1px;background:#D0D0D0"></div>
-      <div style="padding: 24px; display: flex; flex-direction: column; color: #2E2E2E">
-        <div role="group" aria-label="Preview size" aria-disabled="true" style="display:flex;align-items:center;gap:4px;width:224px;height:34px;padding:4px;box-sizing:border-box;border-radius:100px;background:#F5F5F5;box-shadow:inset 0 0 0 1px #D0D0D0;cursor:not-allowed">
-          <button type="button" disabled="{{ true }}" aria-pressed="true" style="flex:1 1 0;height:26px;display:flex;align-items:center;justify-content:center;white-space:nowrap;padding:0;border:0;border-radius:100px;line-height:1;font-family:var(--font-brand);font-size:14px;cursor:not-allowed;pointer-events:none;background:#34465E;color:#FFFFFF">View desktop</button>
-          <button type="button" disabled="{{ true }}" aria-pressed="false" style="flex:1 1 0;height:26px;display:flex;align-items:center;justify-content:center;white-space:nowrap;padding:0;border:0;border-radius:100px;line-height:1;font-family:var(--font-brand);font-size:14px;cursor:not-allowed;pointer-events:none;background:transparent;color:#34465E">View mobile</button>
+      <div style="padding: {{ cardPad }}; display: flex; flex-direction: column; color: #2E2E2E">
+        <div role="group" aria-label="Preview size" style="display:flex;align-items:center;gap:4px;width:224px;height:34px;padding:4px;box-sizing:border-box;border-radius:100px;background:#F5F5F5;box-shadow:inset 0 0 0 1px #D0D0D0">
+          <button type="button" onClick="{{ c0Desktop }}" aria-pressed="{{ c0DeskPressed }}" style="flex:1 1 0;height:26px;display:flex;align-items:center;justify-content:center;white-space:nowrap;padding:0;border:0;border-radius:100px;line-height:1;font-family:var(--font-brand);font-size:14px;cursor:pointer;transition:background 180ms cubic-bezier(0.2,0,0.2,1);background:{{ c0DeskBg }};color:{{ c0DeskColor }}">View desktop</button>
+          <button type="button" onClick="{{ c0Mobile }}" aria-pressed="{{ c0MobPressed }}" style="flex:1 1 0;height:26px;display:flex;align-items:center;justify-content:center;white-space:nowrap;padding:0;border:0;border-radius:100px;line-height:1;font-family:var(--font-brand);font-size:14px;cursor:pointer;transition:background 180ms cubic-bezier(0.2,0,0.2,1);background:{{ c0MobBg }};color:{{ c0MobColor }}">View mobile</button>
         </div>
         <div style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 16px 0">
           <h3 style="margin: 0; flex: none; font-size: 16px; line-height: 120%; font-weight: 500; height: 100%; color: #2E2E2E; padding-right: 12px">Ticketmaster Travel</h3>
@@ -233,6 +231,60 @@ a:hover { color: #243245; }
           <span style="height:22px;display:flex;align-items:center;padding:0 10px;border-radius:4px;box-shadow:inset 0 0 0 1px #D0D0D0;font-size:13px;color:#34465E">Mobile</span>
           <span style="height:22px;display:flex;align-items:center;padding:0 10px;border-radius:4px;box-shadow:inset 0 0 0 1px #D0D0D0;font-size:13px;color:#34465E">Product Thinking</span>
           <span style="height:22px;display:flex;align-items:center;padding:0 10px;border-radius:4px;box-shadow:inset 0 0 0 1px #D0D0D0;font-size:13px;color:#34465E">Research</span>
+
+          <button type="button" onClick="{{ det0 }}" aria-expanded="{{ det0Exp }}" aria-controls="case-0" style="display:flex;align-items:center;gap:6px;margin-left:auto;padding:{{ seeDetPad }} 0 0;width:{{ seeDetW }};justify-content:flex-end;box-sizing:border-box;border:0;background:none;cursor:pointer;color:#34465E;font-family:var(--font-brand);font-size:14px;line-height:1;font-weight:500;transition:color 180ms cubic-bezier(0.2,0,0.2,1)" style-hover="color:#243245">
+            <span style="font-size: 16px; font-weight: 500">{{ det0Label }}</span>
+            <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" style="flex:none;transform:{{ det0Rot }};transition:transform 180ms cubic-bezier(0.2,0,0.2,1)"><path d="M3 5.5L7 9.5L11 5.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          </button>
+        </div>
+        <div id="case-0" style="display:{{ det0Open }};margin-top:24px;padding-top:24px;border-top:1px solid #D0D0D0">
+          <div style="display:grid;grid-template-columns:1fr;gap:24px;max-width:900px">
+            <span style="font-size:14px;line-height:120%;color:#686868">2026 · 3 months</span>
+            <div>
+              <h4 style="margin:0;font-size:14px;line-height:120%;font-weight:500;color:#34465E">Background</h4>
+              <p style="margin: 8px 0 0; font-size: 14px; line-height: 150%; color: #2E2E2E; text-wrap: pretty">Ticketmaster Travel is a hotel booking platform for fans. In addition to hotel-only bookings, its Dynamic Booking Flow allows fans to book event tickets and a hotel stay together in one package.</p><p style="margin: 8px 0 0; font-size: 14px; line-height: 150%; color: #2E2E2E; text-wrap: pretty">Before this, each package page was built around a single event date. So if a fan wanted to attend a different game in the series or another stop on an artist’s tour, they had to leave the page and start a new search.</p><p style="margin: 8px 0 0; font-size: 14px; line-height: 150%; color: #2E2E2E; text-wrap: pretty">I led the design of Season Schedule (More Dates), a feature that lets fans explore other upcoming events for the same team or artist and switch dates without leaving the package page.</p>
+            </div>
+            <div>
+              <h4 style="margin:0;font-size:14px;line-height:120%;font-weight:500;color:#34465E">Problem</h4>
+              <p style="margin: 8px 0 0; font-size: 14px; line-height: 150%; color: #2E2E2E; text-wrap: pretty">Events don’t all work the same way.</p><p style="margin: 8px 0 0; font-size: 14px; line-height: 150%; color: #2E2E2E; text-wrap: pretty">A baseball team plays dozens of games throughout the season, both at home and away. The same matchup can also have multiple listings, such as Standard, Premium Seating, or Pinstripe Pass.</p><p style="margin: 8px 0 0; font-size: 14px; line-height: 150%; color: #2E2E2E; text-wrap: pretty">On the other hand, concerts and festivals are built around an artist lineup rather than two competing teams.</p><p style="margin: 8px 0 0; font-size: 14px; line-height: 150%; color: #2E2E2E; text-wrap: pretty">Fans travelling for an event are often flexible with their dates, but the package page only showed one event date, with no easy way to explore other options.</p><p style="margin: 8px 0 0; font-size: 14px; line-height: 150%; color: #2E2E2E; text-wrap: pretty">So the main question was:</p><p style="margin: 8px 0 0; font-size: 14px; color: #2E2E2E; font-weight: 500">How might we help fans find a date that works for them, across different event types, without losing the event they’re interested in?</p>
+            </div>
+            <div>
+              <h4 style="margin:0;font-size:14px;line-height:120%;font-weight:500;color:#34465E">Outcome</h4>
+              <ul style="margin: 8px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px"><li style="font-size: 14px; line-height: 160%; color: #2E2E2E; text-wrap: pretty"><strong style="font-weight: 500">One pattern, two event types:</strong><span style="font-weight: 400"> For team matchups (MLB, NBA, WNBA, NFL, NHL, and MLS), More Dates shows the home team’s full schedule, including both home and away games. For lineup-based events like concerts, festivals, theatre, and WWE, it shows upcoming dates for the main artist across different cities.</span></li><li style="font-size: 14px; line-height: 160%; color: #2E2E2E; text-wrap: pretty"><strong style="font-weight: 500">More Dates on desktop:</strong><span style="font-weight: 400"> A control on the package page expands into an Upcoming Games list, sorted by date and including the event currently being viewed. A Calendar view highlights game days with dots. When users select a date, they can see the available event cards with the teams or lineup.</span></li><li style="font-size: 14px; line-height: 160%; color: #2E2E2E; text-wrap: pretty"><strong style="font-weight: 500">More Dates on mobile:</strong><span style="font-weight: 400"> For matchup events, More Dates displays the schedule in a list format. For lineup-based events, users can browse dates using both a list and a calendar. Both experiences are designed to make browsing easy on smaller screens.</span></li><li style="font-size: 14px; line-height: 160%; color: #2E2E2E; text-wrap: pretty"><strong style="font-weight: 500">Built for real schedules:</strong><span style="font-weight: 400"> The More Dates control only appears when there are other upcoming events. It uses today’s date as the starting point and keeps each listing of the same game, such as Premium Seating or Pinstripe Pass, as a separate row.</span></li></ul>
+            </div>
+          </div>
+          <div style="margin-top:32px;display:grid;grid-template-columns:{{ pairCols }};gap:{{ pairGap }}">
+            <figure style="margin:0;min-width:0"><figcaption style="margin-top: 0px; font-size: 12px; line-height: 120%; color: #686868; height: 14.4px; margin-bottom: 8px">Multiple seating · Desktop</figcaption><div role="button" tabindex="0" aria-label="Enlarge image" onClick="{{ openMatch0 }}" style="position: relative; width: 100%; padding: 12px; box-sizing: border-box; border-radius: 8px; overflow: hidden; box-shadow: inset 0 0 0 1px #D0D0D0; cursor: zoom-in">
+              <img src="assets/gif/matchup-multiple-seating-desktop.gif" alt="Multiple seating options on desktop: upcoming games list and calendar" loading="lazy" style="width: 100%; height: auto; display: block; border-radius: 4px">
+            </div></figure>
+            <figure style="margin:0;min-width:0"><figcaption style="margin-top: 0px; font-size: 12px; line-height: 120%; color: #686868; height: 14.4px; margin-bottom: 8px">Multiple seating · Mobile</figcaption><div role="button" tabindex="0" aria-label="Enlarge image" onClick="{{ openMatch1 }}" style="position: relative; width: 100%; padding: 12px; box-sizing: border-box; border-radius: 8px; overflow: hidden; box-shadow: inset 0 0 0 1px #D0D0D0; cursor: zoom-in">
+              <img src="assets/gif/matchup-multiple-seating-mobile.gif" alt="Multiple seating options on mobile: upcoming games sheet" loading="lazy" style="width: 100%; height: auto; display: block; border-radius: 4px">
+            </div></figure>
+            <figure style="margin:0;min-width:0"><figcaption style="margin-top: 0px; font-size: 12px; line-height: 120%; color: #686868; height: 14.4px; margin-bottom: 8px">Alternative layouts · Desktop</figcaption><div role="button" tabindex="0" aria-label="Enlarge image" onClick="{{ openMatch2 }}" style="position: relative; width: 100%; padding: 12px; box-sizing: border-box; border-radius: 8px; overflow: hidden; box-shadow: inset 0 0 0 1px #D0D0D0; cursor: zoom-in">
+              <img src="assets/gif/matchup-alternative-desktop.gif" alt="Volleyball and WWE event layouts on desktop" loading="lazy" style="width: 100%; height: auto; display: block; border-radius: 4px">
+            </div></figure>
+            <figure style="margin:0;min-width:0"><figcaption style="margin-top: 0px; font-size: 12px; line-height: 120%; color: #686868; height: 14.4px; margin-bottom: 8px">Alternative layouts · Mobile</figcaption><div role="button" tabindex="0" aria-label="Enlarge image" onClick="{{ openMatch3 }}" style="position: relative; width: 100%; padding: 12px; box-sizing: border-box; border-radius: 8px; overflow: hidden; box-shadow: inset 0 0 0 1px #D0D0D0; cursor: zoom-in">
+              <img src="assets/gif/matchup-alternative-mobile.gif" alt="Volleyball and WWE event layouts on mobile" loading="lazy" style="width: 100%; height: auto; display: block; border-radius: 4px">
+            </div></figure>
+            <figure style="margin:0;min-width:0"><figcaption style="margin-top: 0px; font-size: 12px; line-height: 120%; color: #686868; height: 14.4px; margin-bottom: 8px">Cancelled event · Desktop</figcaption><div role="button" tabindex="0" aria-label="Enlarge image" onClick="{{ openMatch4 }}" style="position: relative; width: 100%; padding: 12px; box-sizing: border-box; border-radius: 8px; overflow: hidden; box-shadow: inset 0 0 0 1px #D0D0D0; cursor: zoom-in">
+              <img src="assets/gif/matchup-cancelled-event-desktop.gif" alt="Cancelled game in the desktop calendar" loading="lazy" style="width: 100%; height: auto; display: block; border-radius: 4px">
+            </div></figure>
+            <figure style="margin:0;min-width:0"><figcaption style="margin-top: 0px; font-size: 12px; line-height: 120%; color: #686868; height: 14.4px; margin-bottom: 8px">Cancelled event · Mobile</figcaption><div role="button" tabindex="0" aria-label="Enlarge image" onClick="{{ openMatch5 }}" style="position: relative; width: 100%; padding: 12px; box-sizing: border-box; border-radius: 8px; overflow: hidden; box-shadow: inset 0 0 0 1px #D0D0D0; cursor: zoom-in">
+              <img src="assets/gif/matchup-cancelled-event-mobile.gif" alt="Cancelled game in the mobile upcoming games sheet" loading="lazy" style="width: 100%; height: auto; display: block; border-radius: 4px">
+            </div></figure>
+          </div>
+          <div style="margin-top:32px;padding-top:24px;border-top:1px solid #D0D0D0">
+            <h4 style="margin: 0 0 16px; font-size: 16px; line-height: 120%; font-weight: 500; color: #34465E">Impact</h4>
+            <div style="display:grid;grid-template-columns:1fr;gap:16px;max-width:1000px">
+              <div style="max-width:820px"><div style="font-size: 14px; line-height: 150%; font-weight: 500; color: #2E2E2E">Shipped across six sports leagues</div><div style="margin-top:4px;font-size:14px;line-height:150%;color:#686868">Launched in the Fall 2026 releases for team matchups across six leagues (MLB, NBA, WNBA, NFL, NHL, and MLS), on both desktop and mobile, in English, French, and Spanish.</div></div>
+              <div style="max-width:820px"><div style="font-size: 14px; line-height: 150%; font-weight: 500; color: #2E2E2E">Keeps fans in the booking flow</div><div style="margin-top:4px;font-size:14px;line-height:150%;color:#686868">Fans can browse a team’s full schedule and switch between game dates directly from the package page, without having to go back and search again.</div></div>
+              <div style="max-width:820px"><div style="font-size: 14px; line-height: 150%; font-weight: 500; color: #2E2E2E">Improved after launch</div><div style="margin-top:4px;font-size:14px;line-height:150%;color:#686868">After launch, More Dates was set to expand by default on desktop, so fans could see other available dates right away without having to look for the control.</div></div>
+            </div>
+          </div>
+          <div style="margin-top:32px;padding-top:24px;border-top:1px solid #D0D0D0">
+            <h4 style="margin: 0 0 16px; font-size: 16px; line-height: 120%; font-weight: 500; color: #34465E">What's next?</h4>
+            <div style="font-size: 14px; line-height: 150%; font-weight: 500; color: #2E2E2E">Expanding to lineup-based events</div><div style="max-width: 820px; font-size: 14px; line-height: 150%; color: #686868; text-wrap: pretty; padding-top: 4px">Phase 1 focused on team matchup events, which we launched first.</div><div style="max-width: 820px; font-size: 14px; line-height: 150%; color: #686868; text-wrap: pretty; padding-top: 8px">In Phase 2, we’re expanding More Dates to non-matchup events, such as concerts, festivals, theatre, and WWE. This will allow fans to explore other dates and events across a wider range of event types, using the same experience.</div>
+          </div>
         </div>
       </div>
     </article>
@@ -826,6 +878,12 @@ a:hover { color: #243245; }
     <img src="assets/gif/request-refund-flow.gif" alt="Request refund flow" style="max-width:min(1400px,100%);max-height:calc(100vh - 220px);width:auto;height:auto;object-fit:contain;object-position:center;box-sizing:border-box;border-radius:10px;box-shadow:0px 1px 40px 10px rgba(0,0,0,0.15);display:{{ show.rf1 }}">
     <img src="assets/hotel-flow-before-v2.png" alt="Original hotel booking flow" style="max-width:min(1400px,100%);max-height:calc(100vh - 220px);width:auto;height:auto;object-fit:contain;box-sizing:border-box;border-radius:10px;box-shadow:0px 1px 40px 10px rgba(0,0,0,0.15);display:{{ show.fb1 }}">
     <img src="assets/hotel-flow-after-v2.png" alt="Pre-packaged bundle flow" style="max-width:min(1400px,100%);max-height:calc(100vh - 220px);width:auto;height:auto;object-fit:contain;box-sizing:border-box;border-radius:10px;box-shadow:0px 1px 40px 10px rgba(0,0,0,0.15);display:{{ show.fa1 }}">
+    <img src="assets/gif/matchup-multiple-seating-desktop.gif" alt="Multiple seating options on desktop: upcoming games list and calendar" style="max-width:min(1400px,100%);max-height:calc(100vh - 220px);width:auto;height:auto;object-fit:contain;object-position:center;box-sizing:border-box;border-radius:10px;box-shadow:0px 1px 40px 10px rgba(0,0,0,0.15);display:{{ show.mx1 }}">
+    <img src="assets/gif/matchup-multiple-seating-mobile.gif" alt="Multiple seating options on mobile: upcoming games sheet" style="max-width:min(1400px,100%);max-height:calc(100vh - 220px);width:auto;height:auto;object-fit:contain;object-position:center;box-sizing:border-box;border-radius:10px;box-shadow:0px 1px 40px 10px rgba(0,0,0,0.15);display:{{ show.mx2 }}">
+    <img src="assets/gif/matchup-alternative-desktop.gif" alt="Volleyball and WWE event layouts on desktop" style="max-width:min(1400px,100%);max-height:calc(100vh - 220px);width:auto;height:auto;object-fit:contain;object-position:center;box-sizing:border-box;border-radius:10px;box-shadow:0px 1px 40px 10px rgba(0,0,0,0.15);display:{{ show.mx3 }}">
+    <img src="assets/gif/matchup-alternative-mobile.gif" alt="Volleyball and WWE event layouts on mobile" style="max-width:min(1400px,100%);max-height:calc(100vh - 220px);width:auto;height:auto;object-fit:contain;object-position:center;box-sizing:border-box;border-radius:10px;box-shadow:0px 1px 40px 10px rgba(0,0,0,0.15);display:{{ show.mx4 }}">
+    <img src="assets/gif/matchup-cancelled-event-desktop.gif" alt="Cancelled game in the desktop calendar" style="max-width:min(1400px,100%);max-height:calc(100vh - 220px);width:auto;height:auto;object-fit:contain;object-position:center;box-sizing:border-box;border-radius:10px;box-shadow:0px 1px 40px 10px rgba(0,0,0,0.15);display:{{ show.mx5 }}">
+    <img src="assets/gif/matchup-cancelled-event-mobile.gif" alt="Cancelled game in the mobile upcoming games sheet" style="max-width:min(1400px,100%);max-height:calc(100vh - 220px);width:auto;height:auto;object-fit:contain;object-position:center;box-sizing:border-box;border-radius:10px;box-shadow:0px 1px 40px 10px rgba(0,0,0,0.15);display:{{ show.mx6 }}">
     <img src="assets/gif/replace-room.gif" alt="Replace room flow" style="max-width:min(1400px,100%);max-height:calc(100vh - 220px);width:auto;height:auto;object-fit:contain;object-position:center;box-sizing:border-box;border-radius:10px;box-shadow:0px 1px 40px 10px rgba(0,0,0,0.15);display:{{ show.rr1 }}">
     <img src="assets/redemption-after.png" alt="Redemption checkout after the redesign" style="max-width:min(1400px,100%);max-height:calc(100vh - 220px);width:auto;height:auto;object-fit:contain;object-position:center;padding:40px;box-sizing:border-box;border-radius:10px;background:#FFFFFF;box-shadow:0px 1px 40px 10px rgba(0,0,0,0.15);display:{{ show.rdA }}">
     <img src="assets/tenant-1.png" alt="Fanatics checkout with FanCash redemption" style="max-width:min(1400px,100%);max-height:calc(100vh - 220px);width:auto;height:auto;object-fit:contain;object-position:center;padding:40px;box-sizing:border-box;border-radius:10px;background:#FFFFFF;box-shadow:0px 1px 40px 10px rgba(0,0,0,0.15);display:{{ show.tn1 }}">
@@ -858,6 +916,7 @@ class Component extends DCLogic {
     clayPaused: false,
     modelPaused: false,
     spotify: false,
+    c0: 'desktop',
     c1: 'desktop',
     c2: 'desktop',
     c3: 'desktop',
@@ -1067,7 +1126,7 @@ class Component extends DCLogic {
       });
     };
     const dv = {};
-    [1, 2, 3, 4].forEach(n => {
+    [0, 1, 2, 3, 4].forEach(n => {
       const on = !!det[n];
       dv['det' + n] = toggleDet(n);
       dv['det' + n + 'Open'] = on ? 'block' : 'none';
@@ -1187,6 +1246,7 @@ class Component extends DCLogic {
     const act = this.state.active || {};
     const fc = this.state.frameCursor || { k: null, x: 0, y: 0 };
     const leaveFrame = () => this.setState({ frameCursor: null });
+    const c0d = this.state.c0 === 'desktop';
     const c1d = this.state.c1 === 'desktop';
     const c2d = this.state.c2 === 'desktop';
     const c3d = this.state.c3 === 'desktop';
@@ -1204,7 +1264,8 @@ class Component extends DCLogic {
       tenants: { label: 'Tenants', items: ['tn1', 'tn2', 'tn3'] },
       refund: { label: 'Request refund flow', items: ['rf1'] },
       replace: { label: 'Replace room flow', items: ['rr1'] },
-      hotelflow: { label: 'Hotel booking flow', items: ['fb1', 'fa1'] }
+      hotelflow: { label: 'Hotel booking flow', items: ['fb1', 'fa1'] },
+      matchup: { label: 'Event discovery across dates', items: ['mx1', 'mx2', 'mx3', 'mx4', 'mx5', 'mx6'] }
     };
     const MEDIA_LABELS = {
       ws1: 'Beaver - Workplace dashboard',
@@ -1225,6 +1286,12 @@ class Component extends DCLogic {
       tn3: 'AAdvantage Events · Miles',
       rf1: 'Request refund flow',
       rr1: 'Replace room flow',
+      mx1: 'Multiple seating · Desktop',
+      mx2: 'Multiple seating · Mobile',
+      mx3: 'Alternative layouts · Desktop',
+      mx4: 'Alternative layouts · Mobile',
+      mx5: 'Cancelled event · Desktop',
+      mx6: 'Cancelled event · Mobile',
       fb1: 'Before',
       fa1: 'After'
     };
@@ -1269,6 +1336,12 @@ class Component extends DCLogic {
       openLoading: () => openGal('loading'),
       openRefund: () => this.setState({ galKey: 'refund', galIdx: 0 }),
       openReplace: () => this.setState({ galKey: 'replace', galIdx: 0 }),
+      openMatch0: () => this.setState({ galKey: 'matchup', galIdx: 0 }),
+      openMatch1: () => this.setState({ galKey: 'matchup', galIdx: 1 }),
+      openMatch2: () => this.setState({ galKey: 'matchup', galIdx: 2 }),
+      openMatch3: () => this.setState({ galKey: 'matchup', galIdx: 3 }),
+      openMatch4: () => this.setState({ galKey: 'matchup', galIdx: 4 }),
+      openMatch5: () => this.setState({ galKey: 'matchup', galIdx: 5 }),
       openFlowBefore: () => this.setState({ galKey: 'hotelflow', galIdx: 0 }),
       openFlowAfter: () => this.setState({ galKey: 'hotelflow', galIdx: 1 }),
       openLbB: () => this.setState({ galKey: 'redesign', galIdx: 0 }),
@@ -1351,6 +1424,35 @@ class Component extends DCLogic {
       spotifyOpen: this.state.spotify,
       spotifyHeight: this.state.spotify ? '152px' : '0px',
       toggleSpotify: () => this.setState(s => ({ spotify: !s.spotify })),
+
+      c0DeskOp: c0d ? 1 : 0,
+      c0MobOp: c0d ? 0 : 1,
+      c0DeskPtr: (c0d && act.c0) ? 'auto' : 'none',
+      c0MobPtr: (!c0d && act.c0) ? 'auto' : 'none',
+      c0Cursor: act.c0 ? 'default' : 'none',
+      c0PillOp: (!act.c0 && fc.k === 'c0') ? 1 : 0,
+      c0PillX: (fc.k === 'c0' ? Math.round(fc.x) : 0) + 'px',
+      c0PillY: (fc.k === 'c0' ? Math.round(fc.y) : 0) + 'px',
+      moveC0: (e) => {
+        const r = e.currentTarget.getBoundingClientRect();
+        const z = r.width ? 716 / r.width : 1;
+        const x = (e.clientX - r.left) * z, y = (e.clientY - r.top) * z;
+        const cur = this.state.frameCursor;
+        if (!cur || cur.k !== 'c0' || Math.abs(cur.x - x) > 0.5 || Math.abs(cur.y - y) > 0.5) {
+          this.setState({ frameCursor: { k: 'c0', x: x - 45, y: y - 17 } });
+        }
+      },
+      activateC0: () => { this.track('prototype_play', 'Event discovery across dates'); this.setState(st => ({ active: Object.assign({}, st.active, { c0: true }) })); },
+      c0DeskBg: c0d ? '#34465E' : 'transparent',
+      c0MobBg: c0d ? 'transparent' : '#34465E',
+      c0DeskColor: c0d ? '#FFFFFF' : '#34465E',
+      c0MobColor: c0d ? '#34465E' : '#FFFFFF',
+      c0DeskPressed: c0d,
+      c0MobPressed: !c0d,
+      c0Desktop: () => this.setState({ c0: 'desktop' }),
+      c0Mobile: () => this.setState({ c0: 'mobile' }),
+      enterCard0: () => {},
+      leaveCard0: () => {},
 
       c1DeskOp: c1d ? 1 : 0,
       c1MobOp: c1d ? 0 : 1,
