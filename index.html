@@ -64,9 +64,10 @@ a:hover { color: #243245; }
   </svg>
 </template>
 <script src="./image-slot.js"></script>
+<script src="./ask-seora.js"></script>
 </helmet>
 
-<div style="position: relative; width: {{ rootWidth }}; max-width: 1440px; margin: 0 auto; color: #121212; font-family: var(--font-brand); overflow-x: {{ rootOverflowX }}; zoom: {{ pageZoom }}; background-color: #F5F5F5">
+<div style="position: relative; width: {{ rootWidth }}; max-width: 1440px; margin: {{ rootMargin }}; color: #121212; font-family: var(--font-brand); overflow-x: {{ rootOverflowX }}; zoom: {{ pageZoom }}; background-color: #F5F5F5">
 
 <a href="#main" style="position:absolute;left:-9999px;top:8px;z-index:99;background:#34465E;color:#fff;padding:10px 16px;border-radius:4px;font-size:14px" style-focus="left:8px">Skip to content</a>
 
@@ -200,6 +201,91 @@ a:hover { color: #243245; }
       <button type="button" onClick="{{ pfTM }}" style="padding: 0; border: 0; background: none; cursor: pointer; font-family: var(--font-brand); font-size: 16px; line-height: 0; color: {{ pfTMColor }}; font-weight: {{ pfTMWeight }}; transition: color 180ms cubic-bezier(0.2,0,0.2,1)" style-hover="color:#34465E">GST</button>
       <button type="button" onClick="{{ pfSide }}" style="padding: 0; border: 0; background: none; cursor: pointer; font-family: var(--font-brand); font-size: 16px; line-height: 0; color: {{ pfSideColor }}; font-weight: {{ pfSideWeight }}; transition: color 180ms cubic-bezier(0.2,0,0.2,1)" style-hover="color:#34465E">Side Projects</button>
     </nav>
+
+    <article style="display:{{ showTMCard }};border:1px solid #D0D0D0;border-radius:12px;background:#F5F5F5;overflow:hidden;transition:transform 220ms cubic-bezier(0.2,0,0.2,1),box-shadow 220ms cubic-bezier(0.2,0,0.2,1)" style-hover="transform:translateY(-6px);box-shadow:0 10px 24px rgba(0,0,0,0.10)">
+      <div style="padding:{{ cardPad }};height:{{ frameBoxH }};box-sizing:content-box;overflow:hidden">
+        <div data-proto-frame="5" onPointerLeave="{{ leaveFrame }}" onClick="{{ activateC5 }}" onPointerMove="{{ moveC5 }}" style="position:relative;width:716px;height:526px;transform:scale({{ frameZoom }});transform-origin:top left;border-radius:8px;overflow:hidden;background:transparent;cursor:{{ c5Cursor }}">
+          <iframe src="prototypes/ism-prod-desktop.html?bare=1&amp;v=9" title="Ticketmaster Travel interactive seat map, desktop prototype" loading="lazy" style="position:absolute;left:0;top:0;width:1440px;height:1057px;border:0;transform:scale(0.4972);transform-origin:top left;transition:opacity 200ms cubic-bezier(0.2,0,0.2,1);opacity:{{ c5DeskOp }};pointer-events:{{ c5DeskPtr }}"></iframe>
+          <iframe src="prototypes/ism-prod-mobile.html?bare=1&amp;v=6" title="Ticketmaster Travel interactive seat map, mobile prototype" loading="lazy" style="position:absolute;left:234px;top:0;width:391px;height:828px;border:0;transform:scale(0.6353);transform-origin:top left;transition:opacity 200ms cubic-bezier(0.2,0,0.2,1);opacity:{{ c5MobOp }};pointer-events:{{ c5MobPtr }}"></iframe>
+          <div aria-hidden="true" style="position:absolute;left:0;top:0;transform:translate({{ c5PillX }}, {{ c5PillY }});display:flex;align-items:center;gap:5px;height:34px;padding:0 12px;box-sizing:border-box;border-radius:100px;background:rgba(255,255,255,0.22);backdrop-filter:blur(40px) saturate(1.4);-webkit-backdrop-filter:blur(40px) saturate(1.4);box-shadow:inset 0 0 0 1px rgba(208,208,208,0.7), 0 2px 12px rgba(0,0,0,0.14);pointer-events:none;transition:opacity 120ms cubic-bezier(0.2,0,0.2,1);opacity:{{ c5PillOp }};z-index:5">
+            <span style="font-family:var(--font-brand);font-size:18px;line-height:1;font-weight:500;color:#2E2E2E;white-space:nowrap">play</span>
+            <img src="assets/hand-cursor.png" alt="" width="25" height="25" style="width:25px;height:25px;flex:none;display:block">
+          </div>
+        </div>
+      </div>
+      <div style="height:1px;background:#D0D0D0"></div>
+      <div style="padding: {{ cardPad }}; display: flex; flex-direction: column; color: #2E2E2E">
+        <div role="group" aria-label="Preview size" style="display:flex;align-items:center;gap:4px;width:224px;height:34px;padding:4px;box-sizing:border-box;border-radius:100px;background:#F5F5F5;box-shadow:inset 0 0 0 1px #D0D0D0">
+          <button type="button" onClick="{{ c5Desktop }}" aria-pressed="{{ c5DeskPressed }}" style="flex:1 1 0;height:26px;display:flex;align-items:center;justify-content:center;white-space:nowrap;padding:0;border:0;border-radius:100px;line-height:1;font-family:var(--font-brand);font-size:14px;cursor:pointer;transition:background 180ms cubic-bezier(0.2,0,0.2,1);background:{{ c5DeskBg }};color:{{ c5DeskColor }}">View desktop</button>
+          <button type="button" onClick="{{ c5Mobile }}" aria-pressed="{{ c5MobPressed }}" style="flex:1 1 0;height:26px;display:flex;align-items:center;justify-content:center;white-space:nowrap;padding:0;border:0;border-radius:100px;line-height:1;font-family:var(--font-brand);font-size:14px;cursor:pointer;transition:background 180ms cubic-bezier(0.2,0,0.2,1);background:{{ c5MobBg }};color:{{ c5MobColor }}">View mobile</button>
+        </div>
+        <div style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 16px 0">
+          <h3 style="margin: 0; flex: none; font-size: 16px; line-height: 120%; font-weight: 500; height: 100%; color: #2E2E2E; padding-right: 12px">Ticketmaster Travel</h3>
+          <p style="margin: 0; max-width: 520px; font-size: {{ subFs }}; line-height: 130%; font-weight: 400; text-wrap: pretty; color: #2E2E2E; width: 100%">Bringing an interactive seat map into package booking</p>
+        </div>
+        <div style="margin-top: 24px; display: none; flex-wrap: wrap; gap: 56px">
+          <div><div style="font-size: 20px; line-height: 100%; font-weight: 500; color: #2E2E2E">00%</div><div style="margin-top: 4px; font-size: 14px; line-height: 100%; color: #2E2E2E">Metric label</div></div>
+          <div><div style="font-size: 20px; line-height: 100%; font-weight: 500; color: #2E2E2E">00 → 00</div><div style="margin-top: 4px; font-size: 14px; line-height: 100%; color: #2E2E2E">Metric label</div></div>
+        </div>
+        <div style="margin-top:24px;display:flex;flex-wrap:wrap;align-items:center;gap:8px">
+          <span style="height:22px;display:flex;align-items:center;padding:0 10px;border-radius:4px;box-shadow:inset 0 0 0 1px #D0D0D0;font-size:13px;color:#34465E">Desktop</span>
+          <span style="height:22px;display:flex;align-items:center;padding:0 10px;border-radius:4px;box-shadow:inset 0 0 0 1px #D0D0D0;font-size:13px;color:#34465E">Mobile</span>
+          <span style="height:22px;display:flex;align-items:center;padding:0 10px;border-radius:4px;box-shadow:inset 0 0 0 1px #D0D0D0;font-size:13px;color:#34465E">Product Thinking</span>
+          <span style="height:22px;display:flex;align-items:center;padding:0 10px;border-radius:4px;box-shadow:inset 0 0 0 1px #D0D0D0;font-size:13px;color:#34465E">Interaction Design</span>
+
+          <button type="button" onClick="{{ det5 }}" aria-expanded="{{ det5Exp }}" aria-controls="case-5" style="display:flex;align-items:center;gap:6px;margin-left:auto;padding:{{ seeDetPad }} 0 0;width:{{ seeDetW }};justify-content:flex-end;box-sizing:border-box;border:0;background:none;cursor:pointer;color:#34465E;font-family:var(--font-brand);font-size:14px;line-height:1;font-weight:500;transition:color 180ms cubic-bezier(0.2,0,0.2,1)" style-hover="color:#243245">
+            <span style="font-size: 16px; font-weight: 500">{{ det5Label }}</span>
+            <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" style="flex:none;transform:{{ det5Rot }};transition:transform 180ms cubic-bezier(0.2,0,0.2,1)"><path d="M3 5.5L7 9.5L11 5.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          </button>
+        </div>
+        <div id="case-5" style="display:{{ det5Open }};margin-top:24px;padding-top:24px;border-top:1px solid #D0D0D0">
+          <div style="display:grid;grid-template-columns:1fr;gap:24px;max-width:900px">
+            <span style="font-size:14px;line-height:120%;color:#686868">2026 · 1 month</span>
+            <div>
+              <h4 style="margin:0;font-size:14px;line-height:120%;font-weight:500;color:#34465E">Background</h4>
+              <p style="margin: 8px 0 0; font-size: 14px; line-height: 150%; color: #2E2E2E; text-wrap: pretty">In Ticketmaster Travel’s Build Your Own flow, fans choose their tickets first and then a hotel. The Tickets step showed a static venue map next to a list of ticket listings, so fans had to guess where a listing actually was and couldn’t pick their exact seats.</p><p style="margin: 8px 0 0; font-size: 14px; line-height: 150%; color: #2E2E2E; text-wrap: pretty">I led the design of the Interactive Seat Map (ISM), which brings Ticketmaster’s seat map into the package booking flow so fans can choose exactly where they sit and book those seats together with a hotel.</p>
+            </div>
+            <div>
+              <h4 style="margin:0;font-size:14px;line-height:120%;font-weight:500;color:#34465E">Problem</h4>
+              <p style="margin: 8px 0 0; font-size: 14px; line-height: 150%; color: #2E2E2E; text-wrap: pretty">Picking seats for a package is harder than on a tickets-only site.</p><p style="margin: 8px 0 0; font-size: 14px; line-height: 150%; color: #2E2E2E; text-wrap: pretty">Prices on Ticketmaster Travel are package prices for tickets and a hotel together, and the number of tickets is tied to the hotel booking. Some events mix reserved seats with standing-only sections, and some seats come with more than one ticket type. On top of that, the map and the ticket list had to stay in sync, so fans could browse whichever way they preferred.</p><p style="margin: 8px 0 0; font-size: 14px; line-height: 150%; color: #2E2E2E; text-wrap: pretty">So the main question was:</p><p style="margin: 8px 0 0; font-size: 14px; color: #2E2E2E; font-weight: 500">How might we let fans choose exactly where they sit, while keeping package pricing clear and the booking flow simple?</p>
+            </div>
+            <div>
+              <h4 style="margin:0;font-size:14px;line-height:120%;font-weight:500;color:#34465E">Outcome</h4>
+              <ul style="margin: 8px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px"><li style="font-size: 14px; line-height: 160%; color: #2E2E2E; text-wrap: pretty"><strong style="font-weight: 500">Map and list, side by side:</strong><span style="font-weight: 400"> On desktop, sections are shaded by availability. Hovering a listing highlights its section with a price pin, clicking a section zooms to seat level, and hovering a seat shows its section, row, seat, ticket type and price.</span></li><li style="font-size: 14px; line-height: 160%; color: #2E2E2E; text-wrap: pretty"><strong style="font-weight: 500">Pick seats, see the package price:</strong><span style="font-weight: 400"> Selected seats get a green tick and a card in a Your Tickets panel that tracks progress (“1 of 2 tickets selected”). Each seat shows how it changes the package price, like “+$10 USD /pkg”, and Next unlocks once every ticket is chosen.</span></li><li style="font-size: 14px; line-height: 160%; color: #2E2E2E; text-wrap: pretty"><strong style="font-weight: 500">Designed for mobile:</strong><span style="font-weight: 400"> A map preview sits at the top of the ticket list, and Switch to Map opens it full screen. Tapping a seat opens a card with an Add button, and selected tickets collect in a tray that expands from the bottom.</span></li><li style="font-size: 14px; line-height: 160%; color: #2E2E2E; text-wrap: pretty"><strong style="font-weight: 500">Built for real events:</strong><span style="font-weight: 400"> A ticket limit alert points fans to the quantity dropdown, standing-only sections use a quantity stepper, seats with several ticket types let fans choose one, and a rule stops fans from leaving a single seat stranded. While the interactive map loads, fans see the static map and can keep browsing the list.</span></li></ul>
+            </div>
+          </div>
+                    <div style="margin-top:32px">
+            <h4 style="margin: 0 0 16px; font-size: 14px; line-height: 120%; font-weight: 500; color: #34465E">Edge cases</h4>
+            <div style="display:grid;grid-template-columns:{{ pairCols }};gap:{{ pairGap }}">
+            <figure style="margin:0;min-width:0"><figcaption style="margin-top: 0px; font-size: 12px; line-height: 120%; color: #686868; height: 14.4px; margin-bottom: 8px">Seats must be next to each other · Desktop</figcaption><div role="button" tabindex="0" aria-label="Enlarge image" onClick="{{ openIsm0 }}" style="position: relative; width: 100%; padding: 12px; box-sizing: border-box; border-radius: 8px; overflow: hidden; box-shadow: inset 0 0 0 1px #D0D0D0; cursor: zoom-in">
+              <img src="assets/img/ism-edge-adjacent.jpg?v=2" alt="Second seat not next to the first: “Seats must be next to each other.”" loading="lazy" style="width: 100%; height: auto; display: block; border-radius: 4px">
+            </div></figure>
+            <figure style="margin:0;min-width:0"><figcaption style="margin-top: 0px; font-size: 12px; line-height: 120%; color: #686868; height: 14.4px; margin-bottom: 8px">No single seat left behind · Desktop</figcaption><div role="button" tabindex="0" aria-label="Enlarge image" onClick="{{ openIsm1 }}" style="position: relative; width: 100%; padding: 12px; box-sizing: border-box; border-radius: 8px; overflow: hidden; box-shadow: inset 0 0 0 1px #D0D0D0; cursor: zoom-in">
+              <img src="assets/img/ism-edge-single-seat.jpg?v=2" alt="A selection that would strand one seat asks the fan to update it" loading="lazy" style="width: 100%; height: auto; display: block; border-radius: 4px">
+            </div></figure>
+            <figure style="margin:0;min-width:0"><figcaption style="margin-top: 0px; font-size: 12px; line-height: 120%; color: #686868; height: 14.4px; margin-bottom: 8px">Same ticket type · Desktop</figcaption><div role="button" tabindex="0" aria-label="Enlarge image" onClick="{{ openIsm2 }}" style="position: relative; width: 100%; padding: 12px; box-sizing: border-box; border-radius: 8px; overflow: hidden; box-shadow: inset 0 0 0 1px #D0D0D0; cursor: zoom-in">
+              <img src="assets/img/ism-edge-ticket-type.jpg?v=2" alt="Mixing a VIP seat with a Standard Admission seat shows an alert" loading="lazy" style="width: 100%; height: auto; display: block; border-radius: 4px">
+            </div></figure>
+            <figure style="margin:0;min-width:0"><figcaption style="margin-top: 0px; font-size: 12px; line-height: 120%; color: #686868; height: 14.4px; margin-bottom: 8px">Ticket limit reached · Desktop</figcaption><div role="button" tabindex="0" aria-label="Enlarge image" onClick="{{ openIsm3 }}" style="position: relative; width: 100%; padding: 12px; box-sizing: border-box; border-radius: 8px; overflow: hidden; box-shadow: inset 0 0 0 1px #D0D0D0; cursor: zoom-in">
+              <img src="assets/img/ism-edge-ticket-limit.jpg?v=2" alt="Picking more seats than tickets points the fan to the quantity dropdown" loading="lazy" style="width: 100%; height: auto; display: block; border-radius: 4px">
+            </div></figure>
+            </div>
+          </div>
+          <div style="margin-top:32px;padding-top:24px;border-top:1px solid #D0D0D0">
+            <h4 style="margin: 0 0 16px; font-size: 16px; line-height: 120%; font-weight: 500; color: #34465E">Impact</h4>
+            <div style="display:grid;grid-template-columns:1fr;gap:16px;max-width:1000px">
+              <div style="max-width:820px"><div style="font-size: 14px; line-height: 150%; font-weight: 500; color: #2E2E2E">From a list to exact seats</div><div style="margin-top:4px;font-size:14px;line-height:150%;color:#686868">Fans can see exactly where they’ll sit before booking a package, instead of choosing from a list next to a static map.</div></div>
+              <div style="max-width:820px"><div style="font-size: 14px; line-height: 150%; font-weight: 500; color: #2E2E2E">Clear package pricing</div><div style="margin-top:4px;font-size:14px;line-height:150%;color:#686868">Each seat shows its price as a difference from the base package, so fans can see how their seat choice changes the total.</div></div>
+              <div style="max-width:820px"><div style="font-size: 14px; line-height: 150%; font-weight: 500; color: #2E2E2E">Delivered in phases</div><div style="margin-top:4px;font-size:14px;line-height:150%;color:#686868">Phase 1 covers reserved seats and standing-only sections on desktop and mobile, in English, French and Spanish.</div></div>
+            </div>
+          </div>
+          <div style="margin-top:32px;padding-top:24px;border-top:1px solid #D0D0D0">
+            <h4 style="margin: 0 0 16px; font-size: 16px; line-height: 120%; font-weight: 500; color: #34465E">What's next?</h4>
+            <div style="font-size: 14px; line-height: 150%; font-weight: 500; color: #2E2E2E">Smarter seat rules and Pre-Packaged</div><div style="max-width: 820px; font-size: 14px; line-height: 150%; color: #686868; text-wrap: pretty; padding-top: 4px">Phase 2 adds a map legend and more flexible rules for picking seats together, and brings the seat map to the Pre-Packaged flow, so fans can see where the seats in each package are.</div>
+          </div>
+        </div>
+      </div>
+    </article>
 
     <article style="display:{{ showTMCard }};border:1px solid #D0D0D0;border-radius:12px;background:#F5F5F5;overflow:hidden;transition:transform 220ms cubic-bezier(0.2,0,0.2,1),box-shadow 220ms cubic-bezier(0.2,0,0.2,1)" style-hover="transform:translateY(-6px);box-shadow:0 10px 24px rgba(0,0,0,0.10)">
       <div style="padding:{{ cardPad }};height:{{ frameBoxH }};box-sizing:content-box;overflow:hidden">
@@ -878,6 +964,10 @@ a:hover { color: #243245; }
     <img src="assets/gif/request-refund-flow.gif" alt="Request refund flow" style="max-width:min(1400px,100%);max-height:calc(100vh - 220px);width:auto;height:auto;object-fit:contain;object-position:center;box-sizing:border-box;border-radius:10px;box-shadow:0px 1px 40px 10px rgba(0,0,0,0.15);display:{{ show.rf1 }}">
     <img src="assets/hotel-flow-before-v2.png" alt="Original hotel booking flow" style="max-width:min(1400px,100%);max-height:calc(100vh - 220px);width:auto;height:auto;object-fit:contain;box-sizing:border-box;border-radius:10px;box-shadow:0px 1px 40px 10px rgba(0,0,0,0.15);display:{{ show.fb1 }}">
     <img src="assets/hotel-flow-after-v2.png" alt="Pre-packaged bundle flow" style="max-width:min(1400px,100%);max-height:calc(100vh - 220px);width:auto;height:auto;object-fit:contain;box-sizing:border-box;border-radius:10px;box-shadow:0px 1px 40px 10px rgba(0,0,0,0.15);display:{{ show.fa1 }}">
+    <img src="assets/img/ism-edge-adjacent.jpg?v=2" alt="Second seat not next to the first: “Seats must be next to each other.”" style="max-width:min(1400px,100%);max-height:calc(100vh - 220px);width:auto;height:auto;object-fit:contain;object-position:center;box-sizing:border-box;border-radius:10px;box-shadow:0px 1px 40px 10px rgba(0,0,0,0.15);display:{{ show.ie1 }}">
+    <img src="assets/img/ism-edge-single-seat.jpg?v=2" alt="A selection that would strand one seat asks the fan to update it" style="max-width:min(1400px,100%);max-height:calc(100vh - 220px);width:auto;height:auto;object-fit:contain;object-position:center;box-sizing:border-box;border-radius:10px;box-shadow:0px 1px 40px 10px rgba(0,0,0,0.15);display:{{ show.ie2 }}">
+    <img src="assets/img/ism-edge-ticket-type.jpg?v=2" alt="Mixing a VIP seat with a Standard Admission seat shows an alert" style="max-width:min(1400px,100%);max-height:calc(100vh - 220px);width:auto;height:auto;object-fit:contain;object-position:center;box-sizing:border-box;border-radius:10px;box-shadow:0px 1px 40px 10px rgba(0,0,0,0.15);display:{{ show.ie3 }}">
+    <img src="assets/img/ism-edge-ticket-limit.jpg?v=2" alt="Picking more seats than tickets points the fan to the quantity dropdown" style="max-width:min(1400px,100%);max-height:calc(100vh - 220px);width:auto;height:auto;object-fit:contain;object-position:center;box-sizing:border-box;border-radius:10px;box-shadow:0px 1px 40px 10px rgba(0,0,0,0.15);display:{{ show.ie4 }}">
     <img src="assets/gif/matchup-multiple-seating-desktop.gif" alt="Multiple seating options on desktop: upcoming games list and calendar" style="max-width:min(1400px,100%);max-height:calc(100vh - 220px);width:auto;height:auto;object-fit:contain;object-position:center;box-sizing:border-box;border-radius:10px;box-shadow:0px 1px 40px 10px rgba(0,0,0,0.15);display:{{ show.mx1 }}">
     <img src="assets/gif/matchup-multiple-seating-mobile.gif" alt="Multiple seating options on mobile: upcoming games sheet" style="max-width:min(1400px,100%);max-height:calc(100vh - 220px);width:auto;height:auto;object-fit:contain;object-position:center;box-sizing:border-box;border-radius:10px;box-shadow:0px 1px 40px 10px rgba(0,0,0,0.15);display:{{ show.mx2 }}">
     <img src="assets/gif/matchup-alternative-desktop.gif" alt="Volleyball and WWE event layouts on desktop" style="max-width:min(1400px,100%);max-height:calc(100vh - 220px);width:auto;height:auto;object-fit:contain;object-position:center;box-sizing:border-box;border-radius:10px;box-shadow:0px 1px 40px 10px rgba(0,0,0,0.15);display:{{ show.mx3 }}">
@@ -916,6 +1006,7 @@ class Component extends DCLogic {
     clayPaused: false,
     modelPaused: false,
     spotify: false,
+    c5: 'desktop',
     c0: 'desktop',
     c1: 'desktop',
     c2: 'desktop',
@@ -957,6 +1048,9 @@ class Component extends DCLogic {
       this.raf = requestAnimationFrame(() => { this.raf = null; this.syncNav(); });
     };
     window.addEventListener('scroll', this.onScroll, { passive: true });
+    /* Ask Seora chat: while its panel is open on desktop, fit the page into the space left of it */
+    this.onAskSeora = e => { const inset = e.detail && e.detail.open ? (e.detail.inset || 0) : 0; if (inset !== (this.state.inset || 0)) this.setState({ inset }); };
+    window.addEventListener('askseora', this.onAskSeora);
     window.addEventListener('resize', this.onScroll);
     this.syncNav();
 
@@ -1033,6 +1127,7 @@ class Component extends DCLogic {
 
   componentWillUnmount() {
     window.removeEventListener('scroll', this.onScroll);
+    window.removeEventListener('askseora', this.onAskSeora);
     window.removeEventListener('resize', this.onScroll);
     window.removeEventListener('wheel', this.onProtoWheel, { capture: true });
     if (this.frameArmTimer) clearInterval(this.frameArmTimer);
@@ -1126,7 +1221,7 @@ class Component extends DCLogic {
       });
     };
     const dv = {};
-    [0, 1, 2, 3, 4].forEach(n => {
+    [0, 1, 2, 3, 4, 5].forEach(n => {
       const on = !!det[n];
       dv['det' + n] = toggleDet(n);
       dv['det' + n + 'Open'] = on ? 'block' : 'none';
@@ -1151,7 +1246,8 @@ class Component extends DCLogic {
       resumeUrl,
       rootWidth: mobile ? '100%' : '1440px',
       rootOverflowX: mobile ? 'hidden' : 'visible',
-      pageZoom: scaled ? +(vw / 1440).toFixed(4) : 1,
+      pageZoom: (() => { const base = scaled ? vw / 1440 : 1, inset = mobile ? 0 : (this.state.inset || 0); return +(inset ? Math.min(base, (vw - inset) / 1300) : base).toFixed(4); })(),
+      rootMargin: !mobile && this.state.inset ? '0' : '0 auto',
       sidebarDisplay: mobile ? 'none' : 'flex',
       topbarDisplay: mobile ? 'flex' : 'none',
       menuDisplay: mobile && menuOpen ? 'flex' : 'none',
@@ -1246,6 +1342,7 @@ class Component extends DCLogic {
     const act = this.state.active || {};
     const fc = this.state.frameCursor || { k: null, x: 0, y: 0 };
     const leaveFrame = () => this.setState({ frameCursor: null });
+    const c5d = this.state.c5 === 'desktop';
     const c0d = this.state.c0 === 'desktop';
     const c1d = this.state.c1 === 'desktop';
     const c2d = this.state.c2 === 'desktop';
@@ -1265,7 +1362,8 @@ class Component extends DCLogic {
       refund: { label: 'Request refund flow', items: ['rf1'] },
       replace: { label: 'Replace room flow', items: ['rr1'] },
       hotelflow: { label: 'Hotel booking flow', items: ['fb1', 'fa1'] },
-      matchup: { label: 'Event discovery across dates', items: ['mx1', 'mx2', 'mx3', 'mx4', 'mx5', 'mx6'] }
+      matchup: { label: 'Event discovery across dates', items: ['mx1', 'mx2', 'mx3', 'mx4', 'mx5', 'mx6'] },
+      ism: { label: 'Interactive seat map · Edge cases', items: ['ie1', 'ie2', 'ie3', 'ie4'] }
     };
     const MEDIA_LABELS = {
       ws1: 'Beaver - Workplace dashboard',
@@ -1292,6 +1390,10 @@ class Component extends DCLogic {
       mx4: 'Alternative layouts · Mobile',
       mx5: 'Cancelled event · Desktop',
       mx6: 'Cancelled event · Mobile',
+      ie1: 'Seats must be next to each other',
+      ie2: 'No single seat left behind',
+      ie3: 'Same ticket type',
+      ie4: 'Ticket limit reached',
       fb1: 'Before',
       fa1: 'After'
     };
@@ -1336,6 +1438,10 @@ class Component extends DCLogic {
       openLoading: () => openGal('loading'),
       openRefund: () => this.setState({ galKey: 'refund', galIdx: 0 }),
       openReplace: () => this.setState({ galKey: 'replace', galIdx: 0 }),
+      openIsm0: () => this.setState({ galKey: 'ism', galIdx: 0 }),
+      openIsm1: () => this.setState({ galKey: 'ism', galIdx: 1 }),
+      openIsm2: () => this.setState({ galKey: 'ism', galIdx: 2 }),
+      openIsm3: () => this.setState({ galKey: 'ism', galIdx: 3 }),
       openMatch0: () => this.setState({ galKey: 'matchup', galIdx: 0 }),
       openMatch1: () => this.setState({ galKey: 'matchup', galIdx: 1 }),
       openMatch2: () => this.setState({ galKey: 'matchup', galIdx: 2 }),
@@ -1424,6 +1530,35 @@ class Component extends DCLogic {
       spotifyOpen: this.state.spotify,
       spotifyHeight: this.state.spotify ? '152px' : '0px',
       toggleSpotify: () => this.setState(s => ({ spotify: !s.spotify })),
+
+      c5DeskOp: c5d ? 1 : 0,
+      c5MobOp: c5d ? 0 : 1,
+      c5DeskPtr: (c5d && act.c5) ? 'auto' : 'none',
+      c5MobPtr: (!c5d && act.c5) ? 'auto' : 'none',
+      c5Cursor: act.c5 ? 'default' : 'none',
+      c5PillOp: (!act.c5 && fc.k === 'c5') ? 1 : 0,
+      c5PillX: (fc.k === 'c5' ? Math.round(fc.x) : 0) + 'px',
+      c5PillY: (fc.k === 'c5' ? Math.round(fc.y) : 0) + 'px',
+      moveC5: (e) => {
+        const r = e.currentTarget.getBoundingClientRect();
+        const z = r.width ? 716 / r.width : 1;
+        const x = (e.clientX - r.left) * z, y = (e.clientY - r.top) * z;
+        const cur = this.state.frameCursor;
+        if (!cur || cur.k !== 'c5' || Math.abs(cur.x - x) > 0.5 || Math.abs(cur.y - y) > 0.5) {
+          this.setState({ frameCursor: { k: 'c5', x: x - 45, y: y - 17 } });
+        }
+      },
+      activateC5: () => { this.track('prototype_play', 'Interactive seat map'); this.setState(st => ({ active: Object.assign({}, st.active, { c5: true }) })); },
+      c5DeskBg: c5d ? '#34465E' : 'transparent',
+      c5MobBg: c5d ? 'transparent' : '#34465E',
+      c5DeskColor: c5d ? '#FFFFFF' : '#34465E',
+      c5MobColor: c5d ? '#34465E' : '#FFFFFF',
+      c5DeskPressed: c5d,
+      c5MobPressed: !c5d,
+      c5Desktop: () => this.setState({ c5: 'desktop' }),
+      c5Mobile: () => this.setState({ c5: 'mobile' }),
+      enterCard5: () => {},
+      leaveCard5: () => {},
 
       c0DeskOp: c0d ? 1 : 0,
       c0MobOp: c0d ? 0 : 1,
