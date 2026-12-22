@@ -205,8 +205,8 @@ a:hover { color: #243245; }
     <article style="display:{{ showTMCard }};border:1px solid #D0D0D0;border-radius:12px;background:#F5F5F5;overflow:hidden;transition:transform 220ms cubic-bezier(0.2,0,0.2,1),box-shadow 220ms cubic-bezier(0.2,0,0.2,1)" style-hover="transform:translateY(-6px);box-shadow:0 10px 24px rgba(0,0,0,0.10)">
       <div style="padding:{{ cardPad }};height:{{ frameBoxH }};box-sizing:content-box;overflow:hidden">
         <div data-proto-frame="5" onPointerLeave="{{ leaveFrame }}" onClick="{{ activateC5 }}" onPointerMove="{{ moveC5 }}" style="position:relative;width:716px;height:526px;transform:scale({{ frameZoom }});transform-origin:top left;border-radius:8px;overflow:hidden;background:transparent;cursor:{{ c5Cursor }}">
-          <iframe src="prototypes/ism-prod-desktop.html?bare=1&amp;v=9" title="Ticketmaster Travel interactive seat map, desktop prototype" loading="lazy" style="position:absolute;left:0;top:0;width:1440px;height:1057px;border:0;transform:scale(0.4972);transform-origin:top left;transition:opacity 200ms cubic-bezier(0.2,0,0.2,1);opacity:{{ c5DeskOp }};pointer-events:{{ c5DeskPtr }}"></iframe>
-          <iframe src="prototypes/ism-prod-mobile.html?bare=1&amp;v=6" title="Ticketmaster Travel interactive seat map, mobile prototype" loading="lazy" style="position:absolute;left:234px;top:0;width:391px;height:828px;border:0;transform:scale(0.6353);transform-origin:top left;transition:opacity 200ms cubic-bezier(0.2,0,0.2,1);opacity:{{ c5MobOp }};pointer-events:{{ c5MobPtr }}"></iframe>
+          <iframe src="prototypes/ism-prod-desktop.html?bare=1&amp;v=17" title="Ticketmaster Travel interactive seat map, desktop prototype" loading="lazy" style="position:absolute;left:0;top:0;width:1440px;height:1057px;border:0;transform:scale(0.4972);transform-origin:top left;transition:opacity 200ms cubic-bezier(0.2,0,0.2,1);opacity:{{ c5DeskOp }};pointer-events:{{ c5DeskPtr }}"></iframe>
+          <iframe src="prototypes/ism-prod-mobile.html?bare=1&amp;v=22" title="Ticketmaster Travel interactive seat map, mobile prototype" loading="lazy" style="position:absolute;left:234px;top:0;width:391px;height:828px;border:0;transform:scale(0.6353);transform-origin:top left;transition:opacity 200ms cubic-bezier(0.2,0,0.2,1);opacity:{{ c5MobOp }};pointer-events:{{ c5MobPtr }}"></iframe>
           <div aria-hidden="true" style="position:absolute;left:0;top:0;transform:translate({{ c5PillX }}, {{ c5PillY }});display:flex;align-items:center;gap:5px;height:34px;padding:0 12px;box-sizing:border-box;border-radius:100px;background:rgba(255,255,255,0.22);backdrop-filter:blur(40px) saturate(1.4);-webkit-backdrop-filter:blur(40px) saturate(1.4);box-shadow:inset 0 0 0 1px rgba(208,208,208,0.7), 0 2px 12px rgba(0,0,0,0.14);pointer-events:none;transition:opacity 120ms cubic-bezier(0.2,0,0.2,1);opacity:{{ c5PillOp }};z-index:5">
             <span style="font-family:var(--font-brand);font-size:18px;line-height:1;font-weight:500;color:#2E2E2E;white-space:nowrap">play</span>
             <img src="assets/hand-cursor.png" alt="" width="25" height="25" style="width:25px;height:25px;flex:none;display:block">
@@ -258,16 +258,22 @@ a:hover { color: #243245; }
             <h4 style="margin: 0 0 16px; font-size: 14px; line-height: 120%; font-weight: 500; color: #34465E">Edge cases</h4>
             <div style="display:grid;grid-template-columns:{{ pairCols }};gap:{{ pairGap }}">
             <figure style="margin:0;min-width:0"><figcaption style="margin-top: 0px; font-size: 12px; line-height: 120%; color: #686868; height: 14.4px; margin-bottom: 8px">Seats must be next to each other · Desktop</figcaption><div role="button" tabindex="0" aria-label="Enlarge image" onClick="{{ openIsm0 }}" style="position: relative; width: 100%; padding: 12px; box-sizing: border-box; border-radius: 8px; overflow: hidden; box-shadow: inset 0 0 0 1px #D0D0D0; cursor: zoom-in">
-              <img src="assets/img/ism-edge-adjacent.jpg?v=2" alt="Second seat not next to the first: “Seats must be next to each other.”" loading="lazy" style="width: 100%; height: auto; display: block; border-radius: 4px">
+              <img src="assets/img/ism-edge-adjacent.jpg?v=4" alt="Picking a seat that isn’t next to the current one starts a new selection with that seat and shows “Seats must be next to each other.”" loading="lazy" style="width: 100%; height: auto; display: block; border-radius: 4px">
             </div></figure>
             <figure style="margin:0;min-width:0"><figcaption style="margin-top: 0px; font-size: 12px; line-height: 120%; color: #686868; height: 14.4px; margin-bottom: 8px">No single seat left behind · Desktop</figcaption><div role="button" tabindex="0" aria-label="Enlarge image" onClick="{{ openIsm1 }}" style="position: relative; width: 100%; padding: 12px; box-sizing: border-box; border-radius: 8px; overflow: hidden; box-shadow: inset 0 0 0 1px #D0D0D0; cursor: zoom-in">
-              <img src="assets/img/ism-edge-single-seat.jpg?v=2" alt="A selection that would strand one seat asks the fan to update it" loading="lazy" style="width: 100%; height: auto; display: block; border-radius: 4px">
+              <img src="assets/img/ism-edge-single-seat.jpg?v=4" alt="The seat is added, but a message asks the fan to leave at least two adjacent seats available, and Next stays disabled" loading="lazy" style="width: 100%; height: auto; display: block; border-radius: 4px">
             </div></figure>
             <figure style="margin:0;min-width:0"><figcaption style="margin-top: 0px; font-size: 12px; line-height: 120%; color: #686868; height: 14.4px; margin-bottom: 8px">Same ticket type · Desktop</figcaption><div role="button" tabindex="0" aria-label="Enlarge image" onClick="{{ openIsm2 }}" style="position: relative; width: 100%; padding: 12px; box-sizing: border-box; border-radius: 8px; overflow: hidden; box-shadow: inset 0 0 0 1px #D0D0D0; cursor: zoom-in">
-              <img src="assets/img/ism-edge-ticket-type.jpg?v=2" alt="Mixing a VIP seat with a Standard Admission seat shows an alert" loading="lazy" style="width: 100%; height: auto; display: block; border-radius: 4px">
+              <img src="assets/img/ism-edge-ticket-type.jpg?v=4" alt="Mixing a VIP seat with a Standard Admission seat shows an alert" loading="lazy" style="width: 100%; height: auto; display: block; border-radius: 4px">
             </div></figure>
             <figure style="margin:0;min-width:0"><figcaption style="margin-top: 0px; font-size: 12px; line-height: 120%; color: #686868; height: 14.4px; margin-bottom: 8px">Ticket limit reached · Desktop</figcaption><div role="button" tabindex="0" aria-label="Enlarge image" onClick="{{ openIsm3 }}" style="position: relative; width: 100%; padding: 12px; box-sizing: border-box; border-radius: 8px; overflow: hidden; box-shadow: inset 0 0 0 1px #D0D0D0; cursor: zoom-in">
-              <img src="assets/img/ism-edge-ticket-limit.jpg?v=2" alt="Picking more seats than tickets points the fan to the quantity dropdown" loading="lazy" style="width: 100%; height: auto; display: block; border-radius: 4px">
+              <img src="assets/img/ism-edge-ticket-limit.jpg?v=5" alt="Picking more seats than tickets shows a tooltip and highlights the ticket quantity dropdown" loading="lazy" style="width: 100%; height: auto; display: block; border-radius: 4px">
+            </div></figure>
+            <figure style="margin:0;min-width:0"><figcaption style="margin-top: 0px; font-size: 12px; line-height: 120%; color: #686868; height: 14.4px; margin-bottom: 8px">Multiple offers on one seat · Desktop</figcaption><div role="button" tabindex="0" aria-label="Enlarge image" onClick="{{ openIsm4 }}" style="position: relative; width: 100%; padding: 12px; box-sizing: border-box; border-radius: 8px; overflow: hidden; box-shadow: inset 0 0 0 1px #D0D0D0; cursor: zoom-in">
+              <img src="assets/img/ism-edge-multi-offer.jpg?v=1" alt="A seat with two ticket types shows both offers, each with its own Add button" loading="lazy" style="width: 100%; height: auto; display: block; border-radius: 4px">
+            </div></figure>
+            <figure style="margin:0;min-width:0"><figcaption style="margin-top: 0px; font-size: 12px; line-height: 120%; color: #686868; height: 14.4px; margin-bottom: 8px">General Admission · Desktop</figcaption><div role="button" tabindex="0" aria-label="Enlarge image" onClick="{{ openIsm5 }}" style="position: relative; width: 100%; padding: 12px; box-sizing: border-box; border-radius: 8px; overflow: hidden; box-shadow: inset 0 0 0 1px #D0D0D0; cursor: zoom-in">
+              <img src="assets/img/ism-edge-general-admission.jpg?v=1" alt="A standing-only section opens a ticket picker with a quantity stepper instead of a seat map" loading="lazy" style="width: 100%; height: auto; display: block; border-radius: 4px">
             </div></figure>
             </div>
           </div>
@@ -308,9 +314,8 @@ a:hover { color: #243245; }
           <h3 style="margin: 0; flex: none; font-size: 16px; line-height: 120%; font-weight: 500; height: 100%; color: #2E2E2E; padding-right: 12px">Ticketmaster Travel</h3>
           <p style="margin: 0; max-width: 520px; font-size: {{ subFs }}; line-height: 130%; font-weight: 400; text-wrap: pretty; color: #2E2E2E; width: 100%">Expanding event discovery across dates for more flexible travel</p>
         </div>
-        <div style="margin-top: 24px; display: none; flex-wrap: wrap; gap: 56px">
-          <div><div style="font-size: 20px; line-height: 100%; font-weight: 500; color: #2E2E2E">00%</div><div style="margin-top: 4px; font-size: 14px; line-height: 100%; color: #2E2E2E">Metric label</div></div>
-          <div><div style="font-size: 20px; line-height: 100%; font-weight: 500; color: #2E2E2E">00 → 00</div><div style="margin-top: 4px; font-size: 14px; line-height: 100%; color: #2E2E2E">Metric label</div></div>
+        <div style="margin-top: 12px; display: flex; flex-wrap: wrap; gap: {{ statGap }}">
+          <div style="font-size: 14px; line-height: 130%; font-weight: 400; color: #2E2E2E; text-wrap: pretty; height: 18px">Launched Nov–Dec 2026 across 6 sports leagues, concerts and other live events</div>
         </div>
         <div style="margin-top:24px;display:flex;flex-wrap:wrap;align-items:center;gap:8px">
           <span style="height:22px;display:flex;align-items:center;padding:0 10px;border-radius:4px;box-shadow:inset 0 0 0 1px #D0D0D0;font-size:13px;color:#34465E">Desktop</span>
@@ -346,16 +351,10 @@ a:hover { color: #243245; }
             <figure style="margin:0;min-width:0"><figcaption style="margin-top: 0px; font-size: 12px; line-height: 120%; color: #686868; height: 14.4px; margin-bottom: 8px">Multiple seating · Mobile</figcaption><div role="button" tabindex="0" aria-label="Enlarge image" onClick="{{ openMatch1 }}" style="position: relative; width: 100%; padding: 12px; box-sizing: border-box; border-radius: 8px; overflow: hidden; box-shadow: inset 0 0 0 1px #D0D0D0; cursor: zoom-in">
               <img src="assets/gif/matchup-multiple-seating-mobile.gif" alt="Multiple seating options on mobile: upcoming games sheet" loading="lazy" style="width: 100%; height: auto; display: block; border-radius: 4px">
             </div></figure>
-            <figure style="margin:0;min-width:0"><figcaption style="margin-top: 0px; font-size: 12px; line-height: 120%; color: #686868; height: 14.4px; margin-bottom: 8px">Alternative layouts · Desktop</figcaption><div role="button" tabindex="0" aria-label="Enlarge image" onClick="{{ openMatch2 }}" style="position: relative; width: 100%; padding: 12px; box-sizing: border-box; border-radius: 8px; overflow: hidden; box-shadow: inset 0 0 0 1px #D0D0D0; cursor: zoom-in">
-              <img src="assets/gif/matchup-alternative-desktop.gif" alt="Volleyball and WWE event layouts on desktop" loading="lazy" style="width: 100%; height: auto; display: block; border-radius: 4px">
-            </div></figure>
-            <figure style="margin:0;min-width:0"><figcaption style="margin-top: 0px; font-size: 12px; line-height: 120%; color: #686868; height: 14.4px; margin-bottom: 8px">Alternative layouts · Mobile</figcaption><div role="button" tabindex="0" aria-label="Enlarge image" onClick="{{ openMatch3 }}" style="position: relative; width: 100%; padding: 12px; box-sizing: border-box; border-radius: 8px; overflow: hidden; box-shadow: inset 0 0 0 1px #D0D0D0; cursor: zoom-in">
-              <img src="assets/gif/matchup-alternative-mobile.gif" alt="Volleyball and WWE event layouts on mobile" loading="lazy" style="width: 100%; height: auto; display: block; border-radius: 4px">
-            </div></figure>
-            <figure style="margin:0;min-width:0"><figcaption style="margin-top: 0px; font-size: 12px; line-height: 120%; color: #686868; height: 14.4px; margin-bottom: 8px">Cancelled event · Desktop</figcaption><div role="button" tabindex="0" aria-label="Enlarge image" onClick="{{ openMatch4 }}" style="position: relative; width: 100%; padding: 12px; box-sizing: border-box; border-radius: 8px; overflow: hidden; box-shadow: inset 0 0 0 1px #D0D0D0; cursor: zoom-in">
+            <figure style="margin:0;min-width:0"><figcaption style="margin-top: 0px; font-size: 12px; line-height: 120%; color: #686868; height: 14.4px; margin-bottom: 8px">Cancelled event · Desktop</figcaption><div role="button" tabindex="0" aria-label="Enlarge image" onClick="{{ openMatch2 }}" style="position: relative; width: 100%; padding: 12px; box-sizing: border-box; border-radius: 8px; overflow: hidden; box-shadow: inset 0 0 0 1px #D0D0D0; cursor: zoom-in">
               <img src="assets/gif/matchup-cancelled-event-desktop.gif" alt="Cancelled game in the desktop calendar" loading="lazy" style="width: 100%; height: auto; display: block; border-radius: 4px">
             </div></figure>
-            <figure style="margin:0;min-width:0"><figcaption style="margin-top: 0px; font-size: 12px; line-height: 120%; color: #686868; height: 14.4px; margin-bottom: 8px">Cancelled event · Mobile</figcaption><div role="button" tabindex="0" aria-label="Enlarge image" onClick="{{ openMatch5 }}" style="position: relative; width: 100%; padding: 12px; box-sizing: border-box; border-radius: 8px; overflow: hidden; box-shadow: inset 0 0 0 1px #D0D0D0; cursor: zoom-in">
+            <figure style="margin:0;min-width:0"><figcaption style="margin-top: 0px; font-size: 12px; line-height: 120%; color: #686868; height: 14.4px; margin-bottom: 8px">Cancelled event · Mobile</figcaption><div role="button" tabindex="0" aria-label="Enlarge image" onClick="{{ openMatch3 }}" style="position: relative; width: 100%; padding: 12px; box-sizing: border-box; border-radius: 8px; overflow: hidden; box-shadow: inset 0 0 0 1px #D0D0D0; cursor: zoom-in">
               <img src="assets/gif/matchup-cancelled-event-mobile.gif" alt="Cancelled game in the mobile upcoming games sheet" loading="lazy" style="width: 100%; height: auto; display: block; border-radius: 4px">
             </div></figure>
           </div>
@@ -791,6 +790,8 @@ a:hover { color: #243245; }
         </button>
         <div id="exp-0" style="display:grid;transition:grid-template-rows 250ms cubic-bezier(0.2,0,0.2,1);grid-template-rows:{{ exp0Rows }}">
           <div style="overflow:hidden;min-height:0"><ul style="margin: 0; padding: 0 24px 20px 44px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 140%; color: #2E2E2E">
+            <li style="color: #2E2E2E; font-size: 14px">Led end-to-end design of Ticketmaster’s Interactive Seat Map integration for desktop and mobile, enabling fans to choose exact seats while building a ticket and hotel package.</li>
+            <li style="color: #2E2E2E; font-size: 14px">Designed “Season schedule,” launched across six major sports leagues, concerts and other live events, letting fans browse and switch event dates from the package page.</li>
             <li style="color: #2E2E2E; font-size: 14px">Revamped the end-to-end ticketmaster travel booking experience, contributing to a 5–7% increase in monthly hotel revenue.</li>
             <li style="color: #2E2E2E; font-size: 14px">Led the design system for SSR and SDK solutions, ensuring alignment with each tenant’s brand identity.</li>
             <li style="color: #2E2E2E; font-size: 14px">Led the end-to-end design of self-service hotel management flows for ticketmaster Travel, streamlining post-booking management and reducing reliance on customer support.</li>
@@ -810,7 +811,9 @@ a:hover { color: #243245; }
         </button>
         <div id="exp-1" style="display:grid;transition:grid-template-rows 250ms cubic-bezier(0.2,0,0.2,1);grid-template-rows:{{ exp1Rows }}">
           <div style="overflow:hidden;min-height:0"><ul style="margin:0;padding:0 24px 20px 44px;display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:140%">
-            <li style="color: #2E2E2E; font-size: 14px">Designed and delivered end-to-end experiences for the NIC Policy Owner Platform, enabling policyholders to manage insurance plans and communicate with assigned agents while enhancing accessibility, usability, and overall user engagement.</li>
+            <li style="color: #2E2E2E; font-size: 14px">Led end-to-end UX/UI design of the NIC Policy Owner Platform across desktop and mobile, from journey mapping and user flows to final designs.</li>
+            <li style="color: #2E2E2E; font-size: 14px">Designed a home screen and messaging flow that made policy details and assigned agents easily accessible, addressing difficulties with agent communication.</li>
+            <li style="color: #2E2E2E; font-size: 14px">Designed secure onboarding with authenticator and SMS verification, including error states, and built reusable components for the product.</li>
           </ul></div>
         </div>
       </div>
@@ -964,14 +967,14 @@ a:hover { color: #243245; }
     <img src="assets/gif/request-refund-flow.gif" alt="Request refund flow" style="max-width:min(1400px,100%);max-height:calc(100vh - 220px);width:auto;height:auto;object-fit:contain;object-position:center;box-sizing:border-box;border-radius:10px;box-shadow:0px 1px 40px 10px rgba(0,0,0,0.15);display:{{ show.rf1 }}">
     <img src="assets/hotel-flow-before-v2.png" alt="Original hotel booking flow" style="max-width:min(1400px,100%);max-height:calc(100vh - 220px);width:auto;height:auto;object-fit:contain;box-sizing:border-box;border-radius:10px;box-shadow:0px 1px 40px 10px rgba(0,0,0,0.15);display:{{ show.fb1 }}">
     <img src="assets/hotel-flow-after-v2.png" alt="Pre-packaged bundle flow" style="max-width:min(1400px,100%);max-height:calc(100vh - 220px);width:auto;height:auto;object-fit:contain;box-sizing:border-box;border-radius:10px;box-shadow:0px 1px 40px 10px rgba(0,0,0,0.15);display:{{ show.fa1 }}">
-    <img src="assets/img/ism-edge-adjacent.jpg?v=2" alt="Second seat not next to the first: “Seats must be next to each other.”" style="max-width:min(1400px,100%);max-height:calc(100vh - 220px);width:auto;height:auto;object-fit:contain;object-position:center;box-sizing:border-box;border-radius:10px;box-shadow:0px 1px 40px 10px rgba(0,0,0,0.15);display:{{ show.ie1 }}">
-    <img src="assets/img/ism-edge-single-seat.jpg?v=2" alt="A selection that would strand one seat asks the fan to update it" style="max-width:min(1400px,100%);max-height:calc(100vh - 220px);width:auto;height:auto;object-fit:contain;object-position:center;box-sizing:border-box;border-radius:10px;box-shadow:0px 1px 40px 10px rgba(0,0,0,0.15);display:{{ show.ie2 }}">
-    <img src="assets/img/ism-edge-ticket-type.jpg?v=2" alt="Mixing a VIP seat with a Standard Admission seat shows an alert" style="max-width:min(1400px,100%);max-height:calc(100vh - 220px);width:auto;height:auto;object-fit:contain;object-position:center;box-sizing:border-box;border-radius:10px;box-shadow:0px 1px 40px 10px rgba(0,0,0,0.15);display:{{ show.ie3 }}">
-    <img src="assets/img/ism-edge-ticket-limit.jpg?v=2" alt="Picking more seats than tickets points the fan to the quantity dropdown" style="max-width:min(1400px,100%);max-height:calc(100vh - 220px);width:auto;height:auto;object-fit:contain;object-position:center;box-sizing:border-box;border-radius:10px;box-shadow:0px 1px 40px 10px rgba(0,0,0,0.15);display:{{ show.ie4 }}">
+    <img src="assets/img/ism-edge-adjacent.jpg?v=4" alt="Picking a seat that isn’t next to the current one starts a new selection with that seat and shows “Seats must be next to each other.”" style="max-width:min(1400px,100%);max-height:calc(100vh - 220px);width:auto;height:auto;object-fit:contain;object-position:center;box-sizing:border-box;border-radius:10px;box-shadow:0px 1px 40px 10px rgba(0,0,0,0.15);display:{{ show.ie1 }}">
+    <img src="assets/img/ism-edge-single-seat.jpg?v=4" alt="The seat is added, but a message asks the fan to leave at least two adjacent seats available, and Next stays disabled" style="max-width:min(1400px,100%);max-height:calc(100vh - 220px);width:auto;height:auto;object-fit:contain;object-position:center;box-sizing:border-box;border-radius:10px;box-shadow:0px 1px 40px 10px rgba(0,0,0,0.15);display:{{ show.ie2 }}">
+    <img src="assets/img/ism-edge-ticket-type.jpg?v=4" alt="Mixing a VIP seat with a Standard Admission seat shows an alert" style="max-width:min(1400px,100%);max-height:calc(100vh - 220px);width:auto;height:auto;object-fit:contain;object-position:center;box-sizing:border-box;border-radius:10px;box-shadow:0px 1px 40px 10px rgba(0,0,0,0.15);display:{{ show.ie3 }}">
+    <img src="assets/img/ism-edge-ticket-limit.jpg?v=5" alt="Picking more seats than tickets shows a tooltip and highlights the ticket quantity dropdown" style="max-width:min(1400px,100%);max-height:calc(100vh - 220px);width:auto;height:auto;object-fit:contain;object-position:center;box-sizing:border-box;border-radius:10px;box-shadow:0px 1px 40px 10px rgba(0,0,0,0.15);display:{{ show.ie4 }}">
+    <img src="assets/img/ism-edge-multi-offer.jpg?v=1" alt="A seat with two ticket types shows both offers, each with its own Add button" style="max-width:min(1400px,100%);max-height:calc(100vh - 220px);width:auto;height:auto;object-fit:contain;object-position:center;box-sizing:border-box;border-radius:10px;box-shadow:0px 1px 40px 10px rgba(0,0,0,0.15);display:{{ show.ie5 }}">
+    <img src="assets/img/ism-edge-general-admission.jpg?v=1" alt="A standing-only section opens a ticket picker with a quantity stepper instead of a seat map" style="max-width:min(1400px,100%);max-height:calc(100vh - 220px);width:auto;height:auto;object-fit:contain;object-position:center;box-sizing:border-box;border-radius:10px;box-shadow:0px 1px 40px 10px rgba(0,0,0,0.15);display:{{ show.ie7 }}">
     <img src="assets/gif/matchup-multiple-seating-desktop.gif" alt="Multiple seating options on desktop: upcoming games list and calendar" style="max-width:min(1400px,100%);max-height:calc(100vh - 220px);width:auto;height:auto;object-fit:contain;object-position:center;box-sizing:border-box;border-radius:10px;box-shadow:0px 1px 40px 10px rgba(0,0,0,0.15);display:{{ show.mx1 }}">
     <img src="assets/gif/matchup-multiple-seating-mobile.gif" alt="Multiple seating options on mobile: upcoming games sheet" style="max-width:min(1400px,100%);max-height:calc(100vh - 220px);width:auto;height:auto;object-fit:contain;object-position:center;box-sizing:border-box;border-radius:10px;box-shadow:0px 1px 40px 10px rgba(0,0,0,0.15);display:{{ show.mx2 }}">
-    <img src="assets/gif/matchup-alternative-desktop.gif" alt="Volleyball and WWE event layouts on desktop" style="max-width:min(1400px,100%);max-height:calc(100vh - 220px);width:auto;height:auto;object-fit:contain;object-position:center;box-sizing:border-box;border-radius:10px;box-shadow:0px 1px 40px 10px rgba(0,0,0,0.15);display:{{ show.mx3 }}">
-    <img src="assets/gif/matchup-alternative-mobile.gif" alt="Volleyball and WWE event layouts on mobile" style="max-width:min(1400px,100%);max-height:calc(100vh - 220px);width:auto;height:auto;object-fit:contain;object-position:center;box-sizing:border-box;border-radius:10px;box-shadow:0px 1px 40px 10px rgba(0,0,0,0.15);display:{{ show.mx4 }}">
     <img src="assets/gif/matchup-cancelled-event-desktop.gif" alt="Cancelled game in the desktop calendar" style="max-width:min(1400px,100%);max-height:calc(100vh - 220px);width:auto;height:auto;object-fit:contain;object-position:center;box-sizing:border-box;border-radius:10px;box-shadow:0px 1px 40px 10px rgba(0,0,0,0.15);display:{{ show.mx5 }}">
     <img src="assets/gif/matchup-cancelled-event-mobile.gif" alt="Cancelled game in the mobile upcoming games sheet" style="max-width:min(1400px,100%);max-height:calc(100vh - 220px);width:auto;height:auto;object-fit:contain;object-position:center;box-sizing:border-box;border-radius:10px;box-shadow:0px 1px 40px 10px rgba(0,0,0,0.15);display:{{ show.mx6 }}">
     <img src="assets/gif/replace-room.gif" alt="Replace room flow" style="max-width:min(1400px,100%);max-height:calc(100vh - 220px);width:auto;height:auto;object-fit:contain;object-position:center;box-sizing:border-box;border-radius:10px;box-shadow:0px 1px 40px 10px rgba(0,0,0,0.15);display:{{ show.rr1 }}">
@@ -1362,8 +1365,8 @@ class Component extends DCLogic {
       refund: { label: 'Request refund flow', items: ['rf1'] },
       replace: { label: 'Replace room flow', items: ['rr1'] },
       hotelflow: { label: 'Hotel booking flow', items: ['fb1', 'fa1'] },
-      matchup: { label: 'Event discovery across dates', items: ['mx1', 'mx2', 'mx3', 'mx4', 'mx5', 'mx6'] },
-      ism: { label: 'Interactive seat map · Edge cases', items: ['ie1', 'ie2', 'ie3', 'ie4'] }
+      matchup: { label: 'Event discovery across dates', items: ['mx1', 'mx2', 'mx5', 'mx6'] },
+      ism: { label: 'Interactive seat map · Edge cases', items: ['ie1', 'ie2', 'ie3', 'ie4', 'ie5', 'ie7'] }
     };
     const MEDIA_LABELS = {
       ws1: 'Beaver - Workplace dashboard',
@@ -1386,14 +1389,14 @@ class Component extends DCLogic {
       rr1: 'Replace room flow',
       mx1: 'Multiple seating · Desktop',
       mx2: 'Multiple seating · Mobile',
-      mx3: 'Alternative layouts · Desktop',
-      mx4: 'Alternative layouts · Mobile',
       mx5: 'Cancelled event · Desktop',
       mx6: 'Cancelled event · Mobile',
       ie1: 'Seats must be next to each other',
       ie2: 'No single seat left behind',
       ie3: 'Same ticket type',
       ie4: 'Ticket limit reached',
+      ie5: 'Multiple offers on one seat',
+      ie7: 'General Admission',
       fb1: 'Before',
       fa1: 'After'
     };
@@ -1442,6 +1445,9 @@ class Component extends DCLogic {
       openIsm1: () => this.setState({ galKey: 'ism', galIdx: 1 }),
       openIsm2: () => this.setState({ galKey: 'ism', galIdx: 2 }),
       openIsm3: () => this.setState({ galKey: 'ism', galIdx: 3 }),
+      openIsm4: () => this.setState({ galKey: 'ism', galIdx: 4 }),
+      openIsm5: () => this.setState({ galKey: 'ism', galIdx: 5 }),
+      openIsm6: () => this.setState({ galKey: 'ism', galIdx: 6 }),
       openMatch0: () => this.setState({ galKey: 'matchup', galIdx: 0 }),
       openMatch1: () => this.setState({ galKey: 'matchup', galIdx: 1 }),
       openMatch2: () => this.setState({ galKey: 'matchup', galIdx: 2 }),

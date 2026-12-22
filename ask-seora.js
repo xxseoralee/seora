@@ -108,12 +108,17 @@ html.as-open #asChat{transform:none;visibility:visible;transition:transform .35s
 @keyframes asB{0%,80%,100%{opacity:.3}40%{opacity:1}}
 #asChat .as-in{animation:asIn .35s cubic-bezier(.2,0,.2,1) both}
 @keyframes asIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.as-wd{animation:asWd .32s ease-out both}
+@keyframes asWd{from{opacity:0}to{opacity:1}}
 #asSugs{padding:0 16px 10px;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
 #asSugs button{border:1px solid var(--chip-line);background:var(--chip);border-radius:12px;padding:8px 12px;font-size:calc(var(--fs) - 1px);text-align:left;cursor:pointer;line-height:1.35}
 #asSugs button:hover{background:var(--chip-line);color:#fff}
-#asChat form{display:flex;gap:8px;align-items:center;padding:10px 12px 12px;border-top:1px solid var(--line);margin:0}
-#asChat form input{flex:1;height:44px;border:1px solid var(--line);border-radius:999px;background:var(--chip);padding:0 16px;font-size:16px}
-#asChat form button{width:44px;height:44px;border-radius:50%;border:0;background:var(--accent);color:var(--accent-ink);cursor:pointer;display:grid;place-items:center;flex:none;padding:0}
+#asChat form{display:flex;flex-direction:column;gap:10px;margin:8px 12px 12px;padding:12px 10px 10px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;transition:border-color .15s}
+#asChat form:focus-within{border-color:var(--accent)}
+#asChat form input{width:100%;height:24px;border:0;background:transparent;padding:0;font-size:16px;outline:none}
+#asChat form input:focus-visible{outline:none}
+#asChat form button{align-self:flex-end;width:32px;height:32px;border-radius:8px;border:0;background:var(--accent);color:var(--accent-ink);cursor:pointer;display:grid;place-items:center;flex:none;padding:0}
+#asChat form button svg{width:16px;height:16px}
 @media (max-width:1023px){
   #asPill{top:auto;bottom:16px;left:16px;right:auto}
   #asChat{top:auto;left:8px;right:8px;bottom:8px;width:auto;height:min(78vh,640px);transform:translateY(calc(100% + 24px))}
@@ -161,8 +166,24 @@ html.as-open #asChat{transform:none;visibility:visible;transition:transform .35s
   function switchTo(id){ gen++; busy = false; log.innerHTML = ''; sugs.innerHTML = ''; asked.clear(); cur = id; setPill(proj(id).qa[0][0]); setCur(id); ask(proj(id).qa[0][0]); }
   watchCards(); setTimeout(watchCards, 1500); setTimeout(watchCards, 4000);
 
+  /* soft UI sounds for opening and closing, made with Web Audio (no files to load) */
+  let actx = null;
+  function chime(up){
+    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      if (actx.state === 'suspended') actx.resume();
+      /* wood tap: two short, warm triangle-wave knocks */
+      const notes = up ? [[520, 0, .07, .11, 480], [780, .06, .06, .07, 720]] : [[780, 0, .06, .07, 720], [440, .05, .08, .1, 400]];
+      notes.forEach(([f, d, dur, vol, f2]) => {
+        const o = actx.createOscillator(), g = actx.createGain(), st = actx.currentTime + d;
+        o.type = 'triangle'; o.frequency.setValueAtTime(f, st); o.frequency.exponentialRampToValueAtTime(f2, st + dur);
+        g.gain.setValueAtTime(0.0001, st); g.gain.exponentialRampToValueAtTime(vol, st + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, st + dur);
+        o.connect(g); g.connect(actx.destination); o.start(st); o.stop(st + dur + 0.02);
+      });
+    } catch (e) {}
+  }
   function open(){ const a = document.activeElement; opener = a && a !== document.body && !$('asChat').contains(a) ? a : $('asPill');
-    html.classList.add('as-open'); tellPage(true); setTimeout(() => $('asQ').focus({preventScroll:true}), 350); }
+    if (!html.classList.contains('as-open')) chime(true); html.classList.add('as-open'); tellPage(true); setTimeout(() => $('asQ').focus({preventScroll:true}), 350); }
   /* lets the portfolio page make room for the panel (desktop only) */
   function tellPage(isOpen){ const w = $('asChat').getBoundingClientRect().width || 300;
     /* keep what the visitor is looking at in place while the page resizes */
@@ -171,7 +192,7 @@ html.as-open #asChat{transform:none;visibility:visible;transition:transform .35s
     const before = anchor ? anchor.getBoundingClientRect().top : 0;
     window.dispatchEvent(new CustomEvent('askseora', {detail:{open:isOpen, inset: Math.round(w + 36)}}));
     if (anchor) [60, 200].forEach(t => setTimeout(() => { const d = anchor.getBoundingClientRect().top - before; if (Math.abs(d) > 2) window.scrollBy(0, d); }, t)); }
-  function close(){ const back = $('asChat').contains(document.activeElement); html.classList.remove('as-open'); tellPage(false);
+  function close(){ const back = $('asChat').contains(document.activeElement); if (html.classList.contains('as-open')) chime(false); html.classList.remove('as-open'); tellPage(false);
     if (back && opener && opener.isConnected) opener.focus({preventScroll:true}); }
 
   function bubble(text){ const d = document.createElement('div'); d.className = 'as-me'; const l = document.createElement('span'); l.className = 'as-sr'; l.textContent = 'You said: '; d.append(l, text); log.append(d); log.scrollTop = log.scrollHeight; }
@@ -183,7 +204,7 @@ html.as-open #asChat{transform:none;visibility:visible;transition:transform .35s
       const t = w.querySelector('.as-txt'), g = gen;
       const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
       /* typing dots first, then the answer types out word by word */
-      const wait = instant ? 0 : reduce ? 300 : 900;
+      const wait = instant ? 0 : reduce ? 300 : 1100;
       const finish = () => {
         if (acts && acts.length) { const a = document.createElement('div'); a.className = 'as-acts as-in';
           a.innerHTML = acts.map(x => LINKS[x] ? `<a href="${LINKS[x]}" target="_blank" rel="noopener">${x} ↗<span class="as-sr"> (opens in new tab)</span></a>` : `<button type="button">${x}</button>`).join('');
@@ -192,9 +213,16 @@ html.as-open #asChat{transform:none;visibility:visible;transition:transform .35s
       setTimeout(() => {
         if (g !== gen) return res();
         if (instant || reduce) { t.textContent = text; return finish(); }
+        /* word by word, each word fading in, with short pauses after commas and longer ones after sentences */
         const words = text.split(/(\s+)/); let i = 0; t.textContent = '';
-        const tick = () => { if (g !== gen) return res(); t.textContent += words[i++] || ''; log.scrollTop = log.scrollHeight;
-          i < words.length ? setTimeout(tick, /\n/.test(words[i - 1]) ? 160 : 32) : finish(); };
+        const pause = wd => /\n/.test(wd) ? 420 : /[.!?:]["”’)]*$/.test(wd) ? 300 : /[,;–—]$/.test(wd) ? 170 : 62 + Math.random() * 34;
+        const tick = () => { if (g !== gen) return res();
+          let wd = words[i++] || '', ws = '';
+          if (/^\s+$/.test(wd)) { ws = wd; wd = words[i++] || ''; }
+          if (ws) t.append(document.createTextNode(ws));
+          if (wd) { const sp = document.createElement('span'); sp.className = 'as-wd'; sp.textContent = wd; t.append(sp); }
+          log.scrollTop = log.scrollHeight;
+          i < words.length ? setTimeout(tick, /\n/.test(words[i] || '') ? 420 : pause(wd)) : finish(); };
         tick();
       }, wait);
     });
